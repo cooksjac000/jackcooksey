@@ -234,3 +234,99 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
   .frame:is(:hover, :focus-visible) .art { transform: none; }
   .frame:is(:hover, :focus-visible) .wire path { stroke-dasharray: none; stroke-dashoffset: 0; }
 }
+
+/* Project case studies */
+.case-study { display: grid; gap: clamp(2.75rem, 6vw, 6.25rem); padding-block: clamp(3rem, 7vw, 7rem); }
+.case-brief { display: grid; gap: clamp(1.4rem, 3vw, 2.8rem); }
+.case-role {
+  margin: 0 0 0.85rem;
+  color: var(--muted);
+  font: 0.75rem/1.5 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.case-brief h1 {
+  margin: 0 0 1.15rem;
+  font: 900 clamp(2rem, 8vw, 7rem)/0.93 var(--display);
+  letter-spacing: -0.065em;
+  overflow-wrap: anywhere;
+}
+.case-brief p:not(.case-role), .case-section p {
+  max-width: 68ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.7vw, 1.23rem);
+  line-height: 1.65;
+}
+.case-section {
+  display: grid;
+  gap: clamp(1.3rem, 3.5vw, 3.4rem);
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr);
+  border-top: 1px solid var(--rule);
+  padding-top: 1.15rem;
+}
+.case-section h2 {
+  margin: 0;
+  font: 900 clamp(1.45rem, 3vw, 2.65rem)/1 var(--display);
+  letter-spacing: -0.045em;
+}
+.case-body { min-width: 0; display: grid; gap: 1.25rem; }
+.case-body a { text-decoration: underline; text-underline-offset: 0.18em; }
+.case-body a:hover { color: var(--accent); }
+.case-media { margin: 0; min-width: 0; }
+.case-media :is(img, video) { display: block; width: 100%; height: auto; background: #111216; }
+.case-media img { max-height: 37rem; object-fit: contain; }
+.case-media video { max-height: 36rem; }
+.case-gallery {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.case-stats {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  margin: 0;
+}
+.case-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-top: 1px solid var(--rule); padding-top: 0.85rem; }
+.case-stats dt { color: var(--muted); font: 0.72rem/1.5 var(--mono); }
+.case-stats dd { margin: 0 0 0.4rem; font: 900 clamp(1.6rem, 3vw, 2.7rem)/1 var(--display); letter-spacing: -0.04em; }
+@media (max-width: 680px) {
+  .case-section { grid-template-columns: 1fr; }
+}
+
+.tile-rover .tile-title { font-size: clamp(1.25rem, 2vw, 2rem); }
+.tile-robot .art, .case-media :is(.case-rover, .case-robot) { background: #25282c; }
+.tile-rover .art, .case-media .case-rover { background: #e0e4ec; }
+.tile-rover .photo-plane, .tile-robot .photo-plane { width: min(90cqw, calc(94cqh * var(--photo-ratio))); }
+.tile-rover .shade, .tile-robot .shade {
+  inset: 50% auto auto 50%;
+  width: 100cqw;
+  height: 100cqh;
+  transform: translate(-50%, -50%);
+}
+.case-media :is(.case-rover, .case-robot) {
+  height: clamp(17rem, 39vw, 34rem);
+  padding: 1rem;
+  object-fit: contain;
+}
+
+.project-grid .wire { stroke-width: 1.18; stroke-linejoin: round; stroke-linecap: round; }
+.project-grid .wire .seams { stroke-width: 1.02; }
+.project-grid .wire .volume { stroke-width: 1.08; opacity: .82; }
+.project-grid .wire .detail { stroke-width: .88; opacity: .83; }
+.project-grid .wire .hardware { stroke-width: .86; opacity: .9; }
+.project-grid .wire .geometry-primary path { stroke: #d5edff; stroke-width: 1.24; opacity: 1; }
+.project-grid .wire .geometry-secondary path { stroke: #a9caed; stroke-width: .78; opacity: .75; }
+.quokka-plate .art { background: #152b24; }
+.quokka-plate .photo-plane { width: min(70cqw, 52.5cqh); }
+.quokka-plate .shade { inset: 50% auto auto 50%; width: 100cqw; height: 100cqh; transform: translate(-50%, -50%); }
+
+/* Comparator hybrid hierarchy for the photo and isolated views. */
+.comparator-hybrid { stroke: #abd5ff; stroke-width: 1.12; stroke-linecap: round; stroke-linejoin: round; }
+.wire .comparator-hybrid .volume { stroke: #acd9ff; stroke-width: 1.17; opacity: .92; }
+.wire .comparator-hybrid .seams { stroke: #b7deff; stroke-width: 1; }
+.wire .comparator-hybrid .detail { stroke: #a4c9f5; stroke-width: .88; opacity: .83; }
+.wire .comparator-hybrid .hardware { stroke: #c0ddff; stroke-width: .9; opacity: .94; }
+.wire .comparator-hybrid .comparator-feature { stroke: #d5edff; stroke-width: 1.36; opacity: 1; }
+.wire .comparator-hybrid .comparator-fitted-hardware { stroke: #d0eaff; stroke-width: 1.04; opacity: 1; }
+.wire .comparator-hybrid :is(.comparator-gradient, .comparator-material) { stroke-width: .78; opacity: .77; }
